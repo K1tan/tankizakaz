@@ -217,7 +217,7 @@ function updateUI() {
         const visibleQueue = queue.slice(0, 5);
 
         visibleQueue.forEach((tank, i) => {
-            const badge = tank.count > 1 ? `<span class="count"><sup>×</sup>${tank.count}</span>` : '';
+            const badge = tank.count > 1 ? `<span class="count">x${tank.count}</span>` : '';
             let priceClass = 'status-low';
 
             if (tank.price >= priceSettings.medium && tank.price < priceSettings.high) {
@@ -232,7 +232,10 @@ function updateUI() {
                 <li class="queue-item">
                     <div class="tank-info">
                         <span class="index">${i + 1}.</span>
-                        <span class="name ${priceClass}">${tank.name}${badge}</span>
+                        <div class="name ${priceClass}">
+                            <span class="name-text" title="${tank.name}">${tank.name}</span>
+                            ${badge}
+                        </div>
                     </div>
                     <span class="price">За ${tank.price}</span>
                 </li>`;
