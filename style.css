@@ -88,12 +88,35 @@ body {
     box-shadow: 0 0 8px rgba(46, 204, 113, 0.15), inset 0 0 8px rgba(0, 0, 0, 0.8);
 }
 
-/* 600+ РУБ: Супер вне очереди / Спец-заказы (Агрессивный Красный неон) */
+/* 600 - 999 РУБ: Супер вне очереди (Агрессивный Красный неон) */
 .name.status-high {
     border: 2px solid #ff2a2a;
     background: rgba(20, 5, 5, 0.8);
     text-shadow: 0 0 8px rgba(255, 42, 42, 0.6);
     box-shadow: 0 0 12px rgba(255, 42, 42, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+/* 1000+ РУБ: Супер заказ / Эксклюзив (Премиальное Золото с анимацией пульсации) */
+.name.status-epic {
+    border: 2px solid #ffcc00;
+    background: rgba(28, 22, 2, 0.85);
+    color: #fffdec;
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.7), 0 0 14px rgba(255, 204, 0, 0.3);
+    box-shadow: 0 0 16px rgba(255, 204, 0, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.9);
+    animation: goldPulse 2s infinite alternate;
+}
+
+/* Анимация плавного «дыхания» золотого неона */
+@keyframes goldPulse {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 204, 0, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.9);
+        border-color: #ffaa00;
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(255, 204, 0, 0.65), inset 0 0 10px rgba(0, 0, 0, 0.9);
+        border-color: #ffe600;
+    }
 }
 
 /* Множитель х5, х2 как верхний индекс */

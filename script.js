@@ -58,12 +58,15 @@ function updateUI() {
     visibleQueue.forEach((tank, i) => {
         const badge = tank.count > 1 ? `<span class="count"><sup>×</sup>${tank.count}</span>` : '';
 
-        // ОПРЕДЕЛЯЕМ КЛАСС В ЗАВИСИМОСТИ ОТ ЦЕНЫ
-        let priceClass = 'status-low'; // По умолчанию для обычного боя (150-299)
+        // РАСПРЕДЕЛЕНИЕ КЛАССОВ В ЗАВИСИМОСТИ ОТ НАСТРОЕК ЦЕН СТРИМЕРА
+        let priceClass = 'status-low'; // По умолчанию: бой в порядке очереди (150-299)
+
         if (tank.price >= 300 && tank.price < 600) {
             priceClass = 'status-medium'; // Вне очереди (300-599)
-        } else if (tank.price >= 600) {
-            priceClass = 'status-high'; // Супер вне очереди / Специальное (600+)
+        } else if (tank.price >= 600 && tank.price < 1000) {
+            priceClass = 'status-high'; // Супер вне очереди (600-999)
+        } else if (tank.price >= 1000) {
+            priceClass = 'status-epic'; // Супер заказ / Эксклюзив (1000+)
         }
 
         list.innerHTML += `
@@ -97,7 +100,7 @@ function updateUI() {
     }
 }
 
-// Добавление новой позиции в queue
+// Добавление новой позиции в очередь
 function addTank() {
     const name = document.getElementById('tankName').value.trim();
     const price = parseInt(document.getElementById('tankPrice').value);
