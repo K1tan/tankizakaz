@@ -57,11 +57,20 @@ function updateUI() {
     // Отрисовка виджета для OBS (максимум 5 строк)
     visibleQueue.forEach((tank, i) => {
         const badge = tank.count > 1 ? `<span class="count"><sup>×</sup>${tank.count}</span>` : '';
+
+        // ОПРЕДЕЛЯЕМ КЛАСС В ЗАВИСИМОСТИ ОТ ЦЕНЫ
+        let priceClass = 'status-low'; // По умолчанию для обычного боя (150-299)
+        if (tank.price >= 300 && tank.price < 600) {
+            priceClass = 'status-medium'; // Вне очереди (300-599)
+        } else if (tank.price >= 600) {
+            priceClass = 'status-high'; // Супер вне очереди / Специальное (600+)
+        }
+
         list.innerHTML += `
             <li class="queue-item">
                 <div class="tank-info">
                     <span class="index">${i + 1}.</span>
-                    <span class="name">${tank.name}${badge}</span>
+                    <span class="name ${priceClass}">${tank.name}${badge}</span>
                 </div>
                 <span class="price">За ${tank.price}</span>
             </li>`;
