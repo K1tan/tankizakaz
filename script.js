@@ -46,9 +46,16 @@ function updateUI() {
     list.innerHTML = '';
     let total = 0;
 
-    // Отрисовка виджета для OBS
-    queue.forEach((tank, i) => {
+    // Считаем общее количество по всей базе данных (включая скрытые танки)
+    queue.forEach(tank => {
         total += tank.count;
+    });
+
+    // Берем только топ-5 танков для отображения в виджете OBS
+    const visibleQueue = queue.slice(0, 5);
+
+    // Отрисовка виджета для OBS (максимум 5 строк)
+    visibleQueue.forEach((tank, i) => {
         const badge = tank.count > 1 ? `<span class="count"><sup>×</sup>${tank.count}</span>` : '';
         list.innerHTML += `
             <li class="queue-item">
@@ -59,9 +66,10 @@ function updateUI() {
                 <span class="price">За ${tank.price}</span>
             </li>`;
     });
+
     document.getElementById('totalCount').innerText = total;
 
-    // Отрисовка таблицы управления для админа
+    // Отрисовка таблицы управления для админа (ЗДЕСЬ ВСЕГДА ВЕСЬ СПИСОК)
     if (isAdmin) {
         const tbody = document.getElementById('adminTableBody');
         tbody.innerHTML = '';
@@ -80,7 +88,7 @@ function updateUI() {
     }
 }
 
-// Добавление новой позиции в очередь
+// Добавление новой позиции в queue
 function addTank() {
     const name = document.getElementById('tankName').value.trim();
     const price = parseInt(document.getElementById('tankPrice').value);
