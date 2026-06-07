@@ -11,10 +11,10 @@ body {
 
 /* СТИЛЬ ВИДЖЕТА */
 .widget-container {
-    width: 310px;
-    background: rgba(14, 15, 19, 0.93);
+    width: 180px;
+    background: rgba(20, 21, 25, 0.95);
     border-radius: 14px;
-    padding: 16px;
+    padding: 8px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255, 0, 85, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -46,6 +46,7 @@ body {
     font-size: 15px;
     margin-bottom: 9px;
     font-weight: 700;
+
 }
 
 /* Плавные переходы элементов */
@@ -133,23 +134,30 @@ body {
 /* Нижняя панель виджета */
 .footer {
     margin-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 10px;
+    background: rgba(56, 46, 55, 0.084);
+    padding: 10px 15px;
+    /* Увеличили боковой отступ для баланса */
+    border-radius: 8px;
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    align-items: center;
+    /* ЭТО САМОЕ ВАЖНОЕ: выравнивает всё внутри по вертикали */
+    font-size: 12px;
     color: #8fa0a6;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .total-count {
     color: #2ecc71;
     font-weight: 900;
-    font-size: 18px;
-    text-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+    font-size: 20px;
+    /* Немного увеличим для акцента */
     font-family: 'Oswald', sans-serif;
+    line-height: 1;
+    /* Убирает лишние отступы сверху и снизу у шрифта */
+    display: flex;
+    align-items: center;
 }
 
 /* СТИЛИ ПАНЕЛИ АДМИНА */
