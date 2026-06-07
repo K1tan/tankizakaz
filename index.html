@@ -4,197 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Очередь Танков Firebase</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 10px;
-            font-family: 'Arial', sans-serif;
-            background: transparent;
-            color: #fff;
-        }
-
-        /* СТИЛИ ВИДЖЕТА (Из вашей игры) */
-        .widget-container {
-            width: 280px;
-            background: rgba(30, 33, 41, 0.9);
-            border-radius: 12px;
-            padding: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .title {
-            color: #5ce1e6;
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .queue-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .queue-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 14px;
-            margin-bottom: 6px;
-            font-weight: bold;
-        }
-
-        .tank-info {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .index {
-            color: #888;
-            font-size: 12px;
-            width: 15px;
-        }
-
-        .name {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid #32cd32;
-            padding: 2px 6px;
-            border-radius: 4px;
-            max-width: 130px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .queue-list .queue-item:first-child .name {
-            border-color: #ff3333;
-        }
-
-        .count {
-            color: #ffcc00;
-            font-size: 12px;
-            margin-left: 2px;
-        }
-
-        .price {
-            color: #ccc;
-            font-size: 11px;
-        }
-
-        .footer {
-            margin-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #aaa;
-        }
-
-        .total-count {
-            color: #32cd32;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        /* СТИЛИ ПАНЕЛИ АДМИНА */
-        #admin-panel {
-            display: none;
-            max-width: 500px;
-            background: #222;
-            border: 1px solid #444;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        label {
-            display: inline-block;
-            width: 90px;
-        }
-
-        input {
-            padding: 6px;
-            background: #333;
-            color: #fff;
-            border: 1px solid #555;
-            border-radius: 4px;
-            width: 180px;
-        }
-
-        button {
-            padding: 6px 12px;
-            background: #008cba;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #007399;
-        }
-
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
-        .admin-table th,
-        .admin-table td {
-            border: 1px solid #444;
-            padding: 8px;
-            text-align: left;
-        }
-
-        .admin-table th {
-            background: #111;
-        }
-
-        .btn-action {
-            background: #e74c3c;
-            padding: 4px 8px;
-            font-size: 12px;
-        }
-
-        .btn-action:hover {
-            background: #c0392b;
-        }
-
-        .btn-plus-action {
-            background: #2ecc71;
-            margin-right: 5px;
-        }
-
-        .btn-plus-action:hover {
-            background: #27ae60;
-        }
-    </style>
+    <title>Очередь Танков — Стиль Стримера</title>
+    <!-- Подключаем внешние стили из той же папки -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
     <div id="admin-panel">
-        <h2 style="margin-top:0; color:#5ce1e6;">Управление очередью</h2>
+        <h2 class="admin-title">Управление очередью</h2>
         <div class="form-group">
             <label>Танк:</label>
-            <input type="text" id="tankName" placeholder="Название">
+            <input type="text" id="tankName" placeholder="Об. 718">
         </div>
         <div class="form-group">
             <label>Цена:</label>
-            <input type="number" id="tankPrice" placeholder="Стоимость">
+            <input type="number" id="tankPrice" placeholder="1000">
         </div>
         <div class="form-group">
             <label>Кол-во:</label>
@@ -213,130 +39,23 @@
             </thead>
             <tbody id="adminTableBody"></tbody>
         </table>
-        <hr style="border-color:#444; margin: 20px 0;">
-        <h2 style="color:#5ce1e6; margin-bottom:5px;">Очередь:</h2>
+        <hr style="border-color:#2d3039; margin: 20px 0;">
+        <h2 style="color:#717789; font-size:14px; text-transform:uppercase; margin-bottom:10px;">Предпросмотр виджета:
+        </h2>
     </div>
 
+    <!-- ВИДЖЕТ ОБС -->
     <div class="widget-container">
         <div class="title">Очередь танков:</div>
         <ul class="queue-list" id="queueList"></ul>
         <div class="footer">
-            <span>Всего в очереди:</span>
+            <span>Всего в очереди</span>
             <span class="total-count" id="totalCount">0</span>
         </div>
     </div>
 
-    <script>
-        // ⚠️ ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ ИЗ ШАГА 1 (обязательно добавьте в конец /queue.json)
-        const FIREBASE_DB_URL = "https://tankizakaz-e9dc7-default-rtdb.europe-west1.firebasedatabase.app/queue.json";
-
-        let queue = [];
-        const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
-
-        if (isAdmin) {
-            document.getElementById('admin-panel').style.display = 'block';
-            document.body.style.background = '#1a1a1a';
-        }
-
-        // Загрузка и обновление данных в реальном времени (без интервалов!)
-        async function listenToFirebase() {
-            try {
-                const response = await fetch(FIREBASE_DB_URL);
-                if (response.ok) {
-                    const data = await response.json();
-                    queue = data || [];
-                    // Автосортировка по цене (от больших к меньшим)
-                    queue.sort((a, b) => b.price - a.price);
-                    updateUI();
-                }
-            } catch (e) {
-                console.error("Ошибка Firebase:", e);
-            }
-        }
-
-        // Сохранение изменений в облако
-        async function saveToFirebase() {
-            queue.sort((a, b) => b.price - a.price);
-            updateUI();
-            try {
-                await fetch(FIREBASE_DB_URL, {
-                    method: 'PUT', // Перезаписываем массив в базе данных
-                    body: JSON.stringify(queue)
-                });
-            } catch (e) {
-                console.error("Не удалось сохранить:", e);
-            }
-        }
-
-        function updateUI() {
-            const list = document.getElementById('queueList');
-            list.innerHTML = '';
-            let total = 0;
-
-            queue.forEach((tank, i) => {
-                total += tank.count;
-                const badge = tank.count > 1 ? `<span class="count">×${tank.count}</span>` : '';
-                list.innerHTML += `
-                    <li class="queue-item">
-                        <div class="tank-info">
-                            <span class="index">${i + 1}.</span>
-                            <span class="name">${tank.name} ${badge}</span>
-                        </div>
-                        <span class="price">За ${tank.price}</span>
-                    </li>`;
-            });
-            document.getElementById('totalCount').innerText = total;
-
-            if (isAdmin) {
-                const tbody = document.getElementById('adminTableBody');
-                tbody.innerHTML = '';
-                queue.forEach((tank, i) => {
-                    tbody.innerHTML += `
-                        <tr>
-                            <td>${tank.name}</td>
-                            <td>${tank.price}</td>
-                            <td>${tank.count}</td>
-                            <td>
-                                <button class="btn-action btn-plus-action" onclick="changeCount(${i}, 1)">+1</button>
-                                <button class="btn-action" onclick="changeCount(${i}, -1)">-1</button>
-                            </td>
-                        </tr>`;
-                });
-            }
-        }
-
-        function addTank() {
-            const name = document.getElementById('tankName').value.trim();
-            const price = parseInt(document.getElementById('tankPrice').value);
-            const count = parseInt(document.getElementById('tankCount').value) || 1;
-
-            if (!name || !price) return alert('Введите название и стоимость!');
-
-            const existing = queue.find(t => t.name === name && t.price === price);
-            if (existing) {
-                existing.count += count;
-            } else {
-                queue.push({ name, price, count });
-            }
-
-            document.getElementById('tankName').value = '';
-            document.getElementById('tankPrice').value = '';
-            document.getElementById('tankCount').value = '1';
-            saveToFirebase();
-        }
-
-        function changeCount(index, amount) {
-            queue[index].count += amount;
-            if (queue[index].count <= 0) {
-                queue.splice(index, 1);
-            }
-            saveToFirebase();
-        }
-
-        // Обновляем виджет раз в секунду
-        setInterval(listenToFirebase, 1000);
-        listenToFirebase();
-    </script>
+    <!-- Подключаем логику скрипта из той же папки -->
+    <script src="script.js"></script>
 </body>
 
 </html>
