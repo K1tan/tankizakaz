@@ -48,7 +48,7 @@ body {
     font-weight: 700;
 }
 
-/* Плавные переходы при обновлении позиций и цен */
+/* Плавные переходы элементов */
 .queue-item,
 .name {
     transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
@@ -101,7 +101,7 @@ body {
     box-shadow: 0 0 12px rgba(255, 42, 42, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.8);
 }
 
-/* 1000+ РУБ: Супер заказ / Эксклюзив (Премиальное Золото с КРАСИВЫМ ПОСТОЯННЫМ свечением) */
+/* 1000+ РУБ: Супер заказ / Эксклюзив (Премиальное Статичное Золото) */
 .name.status-epic {
     border: 2px solid #ffcc00;
     background: rgba(28, 22, 2, 0.9);
@@ -163,6 +163,21 @@ body {
     margin-bottom: 20px;
 }
 
+/* ПАНЕЛЬ НАСТРОЙКИ ЦЕН (ФИКСИРОВАННАЯ В ПРАВОМ ВЕРХНЕМ УГЛУ) */
+#settings-panel {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 250px;
+    background: #141519;
+    border: 1px solid #2d3039;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
 .admin-title {
     margin-top: 0;
     color: #fff;
@@ -175,24 +190,47 @@ body {
     margin-bottom: 12px;
 }
 
+.form-group-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.form-group-inline label {
+    font-size: 13px;
+    color: #a0a5b5;
+    font-weight: bold;
+}
+
+.form-group-inline input {
+    width: 90px;
+    padding: 6px;
+}
+
 label {
     display: inline-block;
-    width: 90px;
+    width: 110px;
     font-weight: bold;
     color: #a0a5b5;
 }
 
-input {
+input,
+select {
     padding: 8px;
     background: #1f222a;
     color: #fff;
     border: 1px solid #3d4352;
     border-radius: 6px;
-    width: 180px;
+    width: 160px;
+    /* Немного уменьшили ширину полей, чтобы общая строка не стала слишком широкой */
     font-family: inherit;
+    box-sizing: border-box;
+    /* Защита от вылезания элементов за границы */
 }
 
-input:focus {
+input:focus,
+select:focus {
     border-color: #ff0055;
     outline: none;
 }

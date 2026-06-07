@@ -1,19 +1,80 @@
-// ⚠️ НЕ ЗАБУДЬТЕ ВСТАВИТЬ СЮДА ВАШУ ССЫЛКУ ИЗ FIREBASE
-const FIREBASE_DB_URL = "https://tankizakaz-e9dc7-default-rtdb.europe-west1.firebasedatabase.app/queue.json";
+// Ссылки на разные узлы вашей базы данных Firebase
+const FIREBASE_QUEUE_URL = "https://tankizakaz-e9dc7-default-rtdb.europe-west1.firebasedatabase.app/queue.json";
+const FIREBASE_SETTINGS_URL = "https://tankizakaz-e9dc7-default-rtdb.europe-west1.firebasedatabase.app/settings.json";
 
 let queue = [];
+// Пороги цен по умолчанию
+let priceSettings = {
+    low: 150,
+    medium: 300,
+    high: 600,
+    epic: 1000
+};
+
 const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
 
-// Если мы зашли как админ — показываем панель управления
+// Если мы зашли как админ — показываем панели управления
 if (isAdmin) {
     document.getElementById('admin-panel').style.display = 'block';
+    document.getElementById('settings-panel').style.display = 'block';
     document.body.style.background = '#090a0c'; // Темный фон для удобства администрирования
+}
+
+// Загрузка настроек цен из Firebase (вызывается при старте страницы)
+async function loadSettings() {
+    try {
+        const response = await fetch(FIREBASE_SETTINGS_URL);
+        if (response.ok) {
+            const data = await response.json();
+            if (data) {
+                priceSettings = data;
+                // Заполняем инпуты настроек текущими значениями
+                if (isAdmin) {
+                    document.getElementById('setLow').value = priceSettings.low || 150;
+                    document.getElementById('setMedium').value = priceSettings.medium || 300;
+                    document.getElementById('setHigh').value = priceSettings.high || 600;
+                    document.getElementById('setEpic').value = priceSettings.epic || 1000;
+                }
+            }
+        }
+    } catch (e) {
+        console.error("Ошибка загрузки настроек цен:", e);
+    }
+}
+
+// Сохранение настроек цен из админки в Firebase
+async function saveSettings() {
+    const low = parseInt(document.getElementById('setLow').value) || 150;
+    const medium = parseInt(document.getElementById('setMedium').value) || 300;
+    const high = parseInt(document.getElementById('setHigh').value) || 600;
+    const epic = parseInt(document.getElementById('setEpic').value) || 1000;
+
+    priceSettings = { low, medium, high, epic };
+
+    try {
+        await fetch(FIREBASE_SETTINGS_URL, {
+            method: 'PUT',
+            body: JSON.stringify(priceSettings)
+        });
+        alert("Цены успешно обновлены!");
+        updateUI();
+    } catch (e) {
+        console.error("Ошибка сохранения настроек:", e);
+        alert("Не удалось сохранить настройки.");
+    }
 }
 
 // Получение данных из базы в реальном времени
 async function listenToFirebase() {
     try {
-        const response = await fetch(FIREBASE_DB_URL);
+        // Синхронизируем настройки цен (вдруг поменяли на другом ПК)
+        const resSettings = await fetch(FIREBASE_SETTINGS_URL);
+        if (resSettings.ok) {
+            const settingsData = await resSettings.json();
+            if (settingsData) priceSettings = settingsData;
+        }
+
+        const response = await fetch(FIREBASE_QUEUE_URL);
         if (response.ok) {
             const data = await response.json();
             queue = data || [];
@@ -31,7 +92,7 @@ async function saveToFirebase() {
     queue.sort((a, b) => b.price - a.price);
     updateUI();
     try {
-        await fetch(FIREBASE_DB_URL, {
+        await fetch(FIREBASE_QUEUE_URL, {
             method: 'PUT',
             body: JSON.stringify(queue)
         });
@@ -54,19 +115,19 @@ function updateUI() {
     // Берем только топ-5 танков для отображения в виджете OBS
     const visibleQueue = queue.slice(0, 5);
 
-    // Отрисовка виджета для OBS (максимум 5 строк)
+    // Отрисовка виджета для OBS
     visibleQueue.forEach((tank, i) => {
         const badge = tank.count > 1 ? `<span class="count"><sup>×</sup>${tank.count}</span>` : '';
 
-        // РАСПРЕДЕЛЕНИЕ КЛАССОВ В ЗАВИСИМОСТИ ОТ НАСТРОЕК ЦЕН СТРИМЕРА
-        let priceClass = 'status-low'; // По умолчанию: бой в порядке очереди (150-299)
+        // ДИНАМИЧЕСКОЕ ПРИСВОЕНИЕ КЛАССОВ НА ОСНОВЕ НАСТРОЕК ИЗ FIREBASE
+        let priceClass = 'status-low'; // По умолчанию: голубой
 
-        if (tank.price >= 300 && tank.price < 600) {
-            priceClass = 'status-medium'; // Вне очереди (300-599)
-        } else if (tank.price >= 600 && tank.price < 1000) {
-            priceClass = 'status-high'; // Супер вне очереди (600-999)
-        } else if (tank.price >= 1000) {
-            priceClass = 'status-epic'; // Супер заказ / Эксклюзив (1000+)
+        if (tank.price >= priceSettings.medium && tank.price < priceSettings.high) {
+            priceClass = 'status-medium'; // Зеленый
+        } else if (tank.price >= priceSettings.high && tank.price < priceSettings.epic) {
+            priceClass = 'status-high'; // Красный
+        } else if (tank.price >= priceSettings.epic) {
+            priceClass = 'status-epic'; // Золотой
         }
 
         list.innerHTML += `
@@ -78,10 +139,9 @@ function updateUI() {
                 <span class="price">За ${tank.price}</span>
             </li>`;
     });
-
     document.getElementById('totalCount').innerText = total;
 
-    // Отрисовка таблицы управления для админа (ЗДЕСЬ ВСЕГДА ВЕСЬ СПИСОК)
+    // Отрисовка таблицы управления для админа
     if (isAdmin) {
         const tbody = document.getElementById('adminTableBody');
         tbody.innerHTML = '';
@@ -103,10 +163,17 @@ function updateUI() {
 // Добавление новой позиции в очередь
 function addTank() {
     const name = document.getElementById('tankName').value.trim();
-    const price = parseInt(document.getElementById('tankPrice').value);
+    const category = document.getElementById('tankCategory').value;
+
+    // Автоматически берем цену из настроек в зависимости от выбранной категории
+    let price = priceSettings.low || 150;
+    if (category === 'medium') price = priceSettings.medium || 300;
+    if (category === 'high') price = priceSettings.high || 600;
+    if (category === 'epic') price = priceSettings.epic || 1000;
+
     const count = parseInt(document.getElementById('tankCount').value) || 1;
 
-    if (!name || !price) return alert('Заполните название танка и его стоимость!');
+    if (!name) return alert('Заполните название танка!');
 
     const existing = queue.find(t => t.name === name && t.price === price);
     if (existing) {
@@ -117,7 +184,6 @@ function addTank() {
 
     // Сброс полей ввода
     document.getElementById('tankName').value = '';
-    document.getElementById('tankPrice').value = '';
     document.getElementById('tankCount').value = '1';
     saveToFirebase();
 }
@@ -126,11 +192,16 @@ function addTank() {
 function changeCount(index, amount) {
     queue[index].count += amount;
     if (queue[index].count <= 0) {
-        queue.splice(index, 1); // Удаляем танк из массива, если количество стало 0
+        queue.splice(index, 1);
     }
     saveToFirebase();
 }
 
-// Запускаем ежесекундную проверку обновлений
-setInterval(listenToFirebase, 1000);
-listenToFirebase();
+// Сначала загружаем настройки цен, затем запускаем ежесекундную синхронизацию
+async function init() {
+    await loadSettings();
+    setInterval(listenToFirebase, 1000);
+    listenToFirebase();
+}
+
+init();
