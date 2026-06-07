@@ -80,20 +80,20 @@ body {
     box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8);
 }
 
-/* 150 - 299 РУБ: Бой в порядке очереди (Голубой неон) */
+/* Голубой неон */
 .name.status-low {
     border: 2px solid #00bcff;
     text-shadow: 0 0 5px rgba(0, 188, 255, 0.3);
 }
 
-/* 300 - 599 РУБ: Вне очереди (Зеленый неон) */
+/* Зеленый неон */
 .name.status-medium {
     border: 2px solid #2ecc71;
     text-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
     box-shadow: 0 0 8px rgba(46, 204, 113, 0.15), inset 0 0 8px rgba(0, 0, 0, 0.8);
 }
 
-/* 600 - 999 РУБ: Супер вне очереди (Агрессивный Красный неон) */
+/* Красный неон */
 .name.status-high {
     border: 2px solid #ff2a2a;
     background: rgba(20, 5, 5, 0.8);
@@ -101,7 +101,7 @@ body {
     box-shadow: 0 0 12px rgba(255, 42, 42, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.8);
 }
 
-/* 1000+ РУБ: Супер заказ / Эксклюзив (Премиальное Статичное Золото) */
+/* Премиальное Статичное Золото */
 .name.status-epic {
     border: 2px solid #ffcc00;
     background: rgba(28, 22, 2, 0.9);
@@ -110,7 +110,7 @@ body {
     box-shadow: 0 0 14px rgba(255, 204, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.9);
 }
 
-/* Множитель х5, х2 как верхний индекс */
+/* Множитель х2, х5 */
 .count {
     color: #ffcc00;
     font-size: 11px;
@@ -130,7 +130,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.03);
 }
 
-/* Нижняя панель */
+/* Нижняя панель виджета */
 .footer {
     margin-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -223,10 +223,8 @@ select {
     border: 1px solid #3d4352;
     border-radius: 6px;
     width: 160px;
-    /* Немного уменьшили ширину полей, чтобы общая строка не стала слишком широкой */
     font-family: inherit;
     box-sizing: border-box;
-    /* Защита от вылезания элементов за границы */
 }
 
 input:focus,

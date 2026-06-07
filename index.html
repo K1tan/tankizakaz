@@ -6,9 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Очередь Танков — Стиль Стримера</title>
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 </head>
 
 <body>
+
+    <div id="login-form"
+        style="display: none; max-width: 300px; background: #141519; border: 1px solid #2d3039; padding: 20px; border-radius: 12px; margin: 20px auto; text-align: center;">
+        <h2 class="admin-title" style="font-size: 18px; margin-bottom: 15px;">Доступ к панели</h2>
+        <div class="form-group"
+            style="display:flex; flex-direction:column; gap:4px; margin-bottom:15px; text-align: left;">
+            <label style="width:100%;">Пароль администратора:</label>
+            <input type="password" id="adminPasswordInput" placeholder="Введите пароль"
+                style="width:100%; box-sizing:border-box;">
+        </div>
+        <button onclick="loginAdmin()" style="width: 100%;">Войти</button>
+    </div>
 
     <div id="settings-panel">
         <h2 class="admin-title" style="font-size: 16px; margin-bottom: 15px;">Настройка цен</h2>
@@ -30,6 +45,8 @@
         </div>
         <button onclick="saveSettings()" style="background: #2ecc71; width: 100%; margin-top: 5px;">Сохранить
             цены</button>
+        <button onclick="logoutAdmin()"
+            style="background: #e74c3c; width: 100%; margin-top: 8px; padding: 5px;">Выйти</button>
     </div>
 
     <div id="admin-panel">
@@ -43,7 +60,7 @@
             <select id="tankCategory">
                 <option value="low">Очередь</option>
                 <option value="medium">Вне очереди</option>
-                <option value="high">Супер вне</option>
+                <option value="high">Супер вне очереди</option>
                 <option value="epic">Эпик</option>
             </select>
         </div>
